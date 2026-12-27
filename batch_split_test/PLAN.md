@@ -120,6 +120,26 @@ overhead는 하나가 아니라 여러 항의 합이다. 발생원을 나누는 
 
 ## 6. 측정 방법
 
+### 측정 환경
+
+이 overhead 실험을 돌리는 머신이다. 2절의 "기존 GPU 이득"을 잰 머신과 같다.
+
+| 항목 | 값 |
+|---|---|
+| GPU | NVIDIA GeForce RTX 3060 Laptop GPU |
+| VRAM | 6144 MiB (6 GB) — footprint 한계선 |
+| 드라이버 | 610.91 |
+| CPU | Intel Core i5-11400H (6코어 / 12스레드, 2.70 GHz) |
+| OS | Windows 11, 빌드 10.0.26300 |
+| TensorFlow 커밋 | `7a70bb81f72` (`../tensorflow`) |
+| GPU delegate | TFLite GPU (OpenCL), XNNPACK off |
+| CUDA 툴킷 | 없음 (delegate는 OpenCL 경로) |
+
+- 외장 GPU 노트북이며 VRAM 6 GB가 상한이다. 큰 모델을 배치 여러 개로 동시 상주시키면 footprint가 쉽게 걸리므로(9절 한계), 7절 footprint 표를 이 6 GB 기준으로 읽는다.
+- 노트북이라 발열·클럭 변화가 크다. 5절의 "세 방법 번갈아 실행"과 6절의 "3번 반복 재측정"이 이 때문에 필요하다.
+
+### 측정 절차
+
 - 묶음 크기 1~4장, warmup 후 1000회 반복한다.
 - BiseNet이 너무 오래 걸리면 300회로 줄인다. 이때 p99는 참고만 한다.
 - 전원을 연결하고 다른 프로그램을 끈다.
